@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Javier Beltrán – Desarrollador de apps Android</title>
+<meta name="description" content="Portfolio de Javier Beltrán, desarrollador de aplicaciones multiplataforma en Sant Boi de Llobregat. Apps Android con Kotlin y Firebase.">
+<meta property="og:title" content="Javier Beltrán – Desarrollador de apps Android">
+<meta property="og:description" content="Apps Android con Kotlin y Firebase. Proyectos, experiencia y contacto.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta name="theme-color" content="#f4f7f6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b1517" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f766e'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='28' text-anchor='middle' fill='white'%3EJB%3C/text%3E%3C/svg%3E">
+
+<style>
+/* ---------- Fuentes (incluidas en la carpeta assets/fonts) ---------- */
+@font-face {
+  font-family: "Bricolage";
+  src: url("assets/fonts/bricolage-grotesque-latin-wdth-normal.woff2") format("woff2");
+  font-weight: 200 800;
+  font-stretch: 75% 100%;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Source Serif";
+  src: url("assets/fonts/source-serif-4-latin-wght-normal.woff2") format("woff2");
+  font-weight: 200 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Source Serif";
+  src: url("assets/fonts/source-serif-4-latin-wght-italic.woff2") format("woff2");
+  font-weight: 200 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* ---------- Colores y medidas ---------- */
+:root {
+  color-scheme: light dark;
+
+  --paper: #f4f7f6;
+  --ink: #0f172a;
+  --muted: #475569;
+  --teal: #0f766e;
+  --teal-deep: #0b4f4a;
+  --on-teal: #ffffff;
+  --mint: #d7ece8;
+  --line: #cbd5e1;
+  --bezel: #0f172a;
+  --shadow: rgba(15, 23, 42, 0.5);
+
+  --display: "Bricolage", "Arial Narrow", Arial, sans-serif;
+  --text: "Source Serif", Georgia, "Times New Roman", serif;
+
+  --gutter: 24px;
+  --maxw: 1120px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #0b1517;
+    --ink: #e8f1ef;
+    --muted: #9fb3b0;
+    --teal: #3cc3b3;
+    --teal-deep: #0f5b54;
+    --on-teal: #072321;
+    --mint: #10262a;
+    --line: #26393c;
+    --bezel: #01090b;
+    --shadow: rgba(0, 0, 0, 0.7);
+  }
+}
+
+/* ---------- Base ---------- */
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--text);
+  font-size: 1.125rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+img { max-width: 100%; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; border-radius: 4px; }
+
+.wrap { width: 100%; max-width: var(--maxw); margin-inline: auto; padding-inline: var(--gutter); }
+
+.skip {
+  position: absolute; left: var(--gutter); top: -60px;
+  background: var(--teal); color: var(--on-teal);
+  font-family: var(--display); font-weight: 600;
+  padding: 10px 16px; border-radius: 8px; z-index: 10;
+}
+.skip:focus { top: 12px; }
+
+h1, h2, h3 { font-family: var(--display); margin: 0; letter-spacing: -0.02em; }
+h2 { font-size: clamp(2rem, 4.4vw, 3rem); font-weight: 700; line-height: 1.05; }
+h3 { font-size: clamp(1.6rem, 3vw, 2.1rem); font-weight: 700; line-height: 1.1; }
+p { margin: 0; }
+
+/* ---------- Cabecera ---------- */
+.site-head { padding-block: 22px; }
+.site-head .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 28px; }
+.mark {
+  display: grid; place-items: center;
+  width: 40px; height: 40px; border-radius: 12px;
+  background: var(--teal); color: var(--on-teal);
+  font-family: var(--display); font-weight: 700; font-size: 1.05rem;
+  text-decoration: none;
+}
+.nav { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 26px; font-family: var(--display); font-weight: 500; font-size: 1rem; }
+.nav a { text-decoration: none; color: var(--muted); padding-block: 4px; }
+.nav a:hover { color: var(--ink); text-decoration: underline; text-decoration-color: var(--teal); text-underline-offset: 6px; text-decoration-thickness: 2px; }
+
+/* ---------- Botones ---------- */
+.btn {
+  display: inline-block; text-decoration: none;
+  font-family: var(--display); font-weight: 600; font-size: 1.05rem;
+  padding: 13px 24px; border-radius: 999px;
+  border: 2px solid var(--teal);
+}
+.btn-main { background: var(--teal); color: var(--on-teal); }
+.btn-main:hover { background: var(--teal-deep); border-color: var(--teal-deep); color: #fff; }
+.btn-line { color: var(--teal); }
+.btn-line:hover { background: var(--teal); color: var(--on-teal); }
+.btn-small { padding: 7px 18px; font-size: 0.95rem; }
+.nav .btn-small { color: var(--on-teal); }
+.nav .btn-small:hover { color: #fff; text-decoration: none; }
+
+/* ---------- Portada ---------- */
+.hero { padding-block: clamp(48px, 8vw, 112px) clamp(64px, 9vw, 120px); }
+.hero h1 {
+  font-size: clamp(4rem, 15vw, 10.5rem);
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  font-stretch: 100%;
+}
+.hero h1 span { display: block; }
+.hero .lead {
+  margin-top: clamp(28px, 4vw, 48px);
+  max-width: 22ch;
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: clamp(1.6rem, 3.6vw, 2.5rem);
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  color: var(--teal);
+}
+.hero .intro { margin-top: 20px; max-width: 54ch; color: var(--muted); }
+.hero .actions { margin-top: 36px; display: flex; flex-wrap: wrap; gap: 14px; }
+
+/* Un único momento de movimiento: el nombre se ensancha al cargar */
+@media (prefers-reduced-motion: no-preference) {
+  .hero h1 { animation: widen 1100ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  @keyframes widen {
+    from { font-stretch: 75%; letter-spacing: 0.01em; }
+    to   { font-stretch: 100%; letter-spacing: -0.04em; }
+  }
+}
+
+/* ---------- Secciones ---------- */
+.block { padding-block: clamp(64px, 9vw, 112px); }
+.block-tint { background: var(--mint); }
+
+/* ---------- Proyectos ---------- */
+.project {
+  display: grid;
+  grid-template-columns: minmax(0, 470px) minmax(0, 1fr);
+  gap: clamp(32px, 6vw, 72px);
+  align-items: center;
+  margin-top: clamp(56px, 8vw, 96px);
+}
+.project + .project { margin-top: clamp(80px, 11vw, 144px); }
+
+.phones { display: flex; gap: clamp(14px, 2.4vw, 24px); align-items: flex-start; }
+.phone {
+  flex: 1 1 0; max-width: 220px;
+  aspect-ratio: 9 / 19;
+  padding: 7px;
+  border-radius: 32px;
+  background: var(--bezel);
+  box-shadow: 0 28px 38px -24px var(--shadow);
+}
+.phone + .phone { margin-top: clamp(28px, 5vw, 56px); }
+.screen {
+  position: relative; width: 100%; height: 100%;
+  border-radius: 25px; overflow: hidden;
+  background: var(--teal-deep);
+}
+.screen img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+/* Si falta la captura, se ve un fondo con el nombre de la app */
+.screen.empty { background: linear-gradient(165deg, var(--teal), var(--teal-deep)); }
+.phone + .phone .screen.empty { background: linear-gradient(200deg, var(--teal-deep), #0f172a); }
+.screen.empty::after {
+  content: attr(data-name);
+  position: absolute; inset: 0; display: grid; place-items: center; padding: 12px; text-align: center;
+  font-family: var(--display); font-weight: 700; font-size: clamp(1rem, 2.2vw, 1.5rem);
+  letter-spacing: -0.02em; color: #fff;
+}
+
+.project .tagline { margin-top: 10px; font-style: italic; color: var(--muted); }
+.project .desc { margin-top: 18px; max-width: 52ch; }
+.project ul { margin: 18px 0 0; padding-left: 1.2em; max-width: 52ch; }
+.project li { margin-top: 6px; }
+.project li::marker { color: var(--teal); }
+.stack { margin-top: 22px; font-size: 1rem; color: var(--muted); }
+.stack b { font-family: var(--display); font-weight: 600; color: var(--ink); margin-right: 6px; }
+.more {
+  display: inline-block; margin-top: 22px;
+  font-family: var(--display); font-weight: 600; font-size: 1.05rem;
+  color: var(--teal);
+  text-underline-offset: 6px; text-decoration-thickness: 2px;
+}
+.more:hover { color: var(--ink); }
+
+/* ---------- Filas (aptitudes, experiencia, formación) ---------- */
+.intro-2col { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 6vw, 72px); align-items: start; }
+.rows { margin: clamp(32px, 5vw, 56px) 0 0; padding: 0; list-style: none; }
+.row {
+  display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 1fr);
+  gap: 8px clamp(20px, 5vw, 64px);
+  padding-block: 22px;
+  border-top: 1px solid var(--line);
+}
+.rows .row:last-child { border-bottom: 1px solid var(--line); }
+.row .label { font-family: var(--display); font-weight: 600; font-size: 1.1rem; line-height: 1.3; }
+.row .label small { display: block; margin-top: 2px; font-weight: 400; font-size: 0.95rem; color: var(--muted); }
+.row .body strong { font-family: var(--display); font-weight: 600; }
+.row .body ul { margin: 0; padding-left: 1.2em; }
+.row .body li { margin-top: 4px; }
+.row .body li:first-child { margin-top: 0; }
+.row .body li::marker { color: var(--teal); }
+
+.sub { margin-top: clamp(48px, 7vw, 80px); }
+.sub h3 { font-size: clamp(1.5rem, 2.6vw, 1.9rem); }
+
+/* ---------- Contacto ---------- */
+.contact .big {
+  display: inline-block; margin-top: 28px;
+  font-family: var(--display); font-weight: 700;
+  font-size: clamp(1.05rem, 4.8vw, 3.6rem); line-height: 1.1; letter-spacing: -0.03em;
+  color: var(--teal); overflow-wrap: anywhere;
+  text-underline-offset: 8px; text-decoration-thickness: 3px;
+}
+.contact .big:hover { color: var(--ink); }
+.contact .sub-links { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px 28px; font-family: var(--display); font-weight: 600; }
+.contact .sub-links a { text-underline-offset: 6px; text-decoration-thickness: 2px; }
+.contact .sub-links a:hover { color: var(--teal); }
+
+.site-foot { padding-block: 40px 56px; color: var(--muted); font-size: 0.95rem; }
+
+/* ---------- Móvil ---------- */
+@media (max-width: 860px) {
+  .project { grid-template-columns: minmax(0, 1fr); }
+  .phones { max-width: 460px; }
+  .intro-2col { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 640px) {
+  :root { --gutter: 20px; }
+  body { font-size: 1.05rem; }
+  .row { grid-template-columns: minmax(0, 1fr); padding-block: 18px; }
+  .phone { border-radius: 24px; padding: 5px; }
+  .screen { border-radius: 19px; }
+}
+</style>
+</head>
+
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="mark" href="#top" aria-label="Javier Beltrán, inicio">JB</a>
+    <nav class="nav" aria-label="Principal">
+      <a href="#proyectos">Proyectos</a>
+      <a href="#sobre-mi">Sobre mí</a>
+      <a href="#experiencia">Experiencia</a>
+      <a href="#contacto">Contacto</a>
+      <a class="btn btn-main btn-small" href="Javier-Beltran-CV.pdf">Descargar CV</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero" id="top">
+    <div class="wrap">
+      <h1><span>Javier</span><span>Beltrán</span></h1>
+      <p class="lead">Desarrollo apps Android con Kotlin y Firebase.</p>
+      <p class="intro">Grado Superior en Desarrollo de Aplicaciones Multiplataforma. Vivo en Sant Boi de Llobregat, Barcelona. Aquí tienes dos de mis proyectos, mi experiencia y cómo contactar conmigo.</p>
+      <div class="actions">
+        <a class="btn btn-main" href="#proyectos">Ver proyectos</a>
+        <a class="btn btn-line" href="Javier-Beltran-CV.pdf">Descargar CV</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="block block-tint" id="proyectos" aria-labelledby="t-proyectos">
+    <div class="wrap">
+      <h2 id="t-proyectos">Proyectos</h2>
+
+      <article class="project">
+        <div class="phones" aria-label="Capturas de FrikiDates">
+          <div class="phone"><div class="screen" data-name="FrikiDates"><img src="assets/frikidates-1.png" alt="Captura de FrikiDates, pantalla 1" loading="lazy" onerror="this.parentElement.classList.add('empty');this.remove()"></div></div>
+          <div class="phone"><div class="screen" data-name="FrikiDates"><img src="assets/frikidates-2.png" alt="Captura de FrikiDates, pantalla 2" loading="lazy" onerror="this.parentElement.classList.add('empty');this.remove()"></div></div>
+        </div>
+        <div>
+          <h3>FrikiDates</h3>
+          <p class="tagline">App de citas para aficionados a la cultura friki</p>
+          <p class="desc">Proyecto de fin de curso: una especie de Tinder para frikis. Los perfiles se descubren con tarjetas deslizables, los matches abren un chat y las notificaciones push avisan de los mensajes.</p>
+          <ul>
+            <li>Registro, inicio de sesión y perfiles con fotos e intereses.</li>
+            <li>Filtros por edad, género y distancia máxima.</li>
+            <li>Ubicación cifrada con AES y Android Keystore.</li>
+          </ul>
+          <p class="stack"><b>Tecnologías</b>Kotlin, Android, Firebase (Authentication, Firestore, Storage y Cloud Messaging)</p>
+          <a class="more" href="https://github.com/JavierBeDo/FrikiDates" target="_blank" rel="noopener noreferrer">Ver el código en GitHub</a>
+        </div>
+      </article>
+
+      <article class="project">
+        <div class="phones" aria-label="Capturas del reproductor de música">
+          <div class="phone"><div class="screen" data-name="Reproductor de música"><img src="assets/reproductor-1.png" alt="Captura del reproductor de música, pantalla 1" loading="lazy" onerror="this.parentElement.classList.add('empty');this.remove()"></div></div>
+          <div class="phone"><div class="screen" data-name="Reproductor de música"><img src="assets/reproductor-2.png" alt="Captura del reproductor de música, pantalla 2" loading="lazy" onerror="this.parentElement.classList.add('empty');this.remove()"></div></div>
+        </div>
+        <div>
+          <h3>Reproductor de música</h3>
+          <p class="tagline">App Android para escuchar la música guardada en el móvil</p>
+          <p class="desc">Reconstruida a partir de un proyecto de clase para usarla a diario. Lee las canciones del dispositivo y sigue sonando con la pantalla apagada.</p>
+          <ul>
+            <li>Lista de canciones con MediaStore, sin los audios de WhatsApp.</li>
+            <li>Reproducción en segundo plano con controles en la notificación.</li>
+            <li>Buscador y modos normal, bucle y aleatorio.</li>
+            <li>Panel «Reproduciendo ahora» que se despliega sobre la lista.</li>
+          </ul>
+          <p class="stack"><b>Tecnologías</b>Kotlin, Android, MediaStore</p>
+          <a class="more" href="https://github.com/JavierBeDo/Reproductor-de-Musica" target="_blank" rel="noopener noreferrer">Ver el código en GitHub</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="block" id="sobre-mi" aria-labelledby="t-sobre">
+    <div class="wrap">
+      <div class="intro-2col">
+        <h2 id="t-sobre">Sobre mí</h2>
+        <p>Desarrollador motivado y comprometido, con rápida capacidad de aprendizaje, trabajo en equipo y adaptación a distintos entornos. Me enfoco en aportar valor y crecer profesionalmente.</p>
+      </div>
+
+      <ul class="rows" aria-label="Aptitudes">
+        <li class="row"><div class="label">Móvil y UI</div><div class="body">Kotlin, Java, Jetpack Compose, XML</div></li>
+        <li class="row"><div class="label">Web</div><div class="body">HTML, CSS, JavaScript, PHP</div></li>
+        <li class="row"><div class="label">Bases de datos</div><div class="body">SQL, SQLite</div></li>
+        <li class="row"><div class="label">Herramientas y arquitectura</div><div class="body">C, Git, GitHub, Clean Architecture</div></li>
+        <li class="row"><div class="label">Competencias</div><div class="body">Trabajo en equipo, pair programming, adaptabilidad, resolución de problemas e iniciativa</div></li>
+        <li class="row"><div class="label">Idiomas</div><div class="body">Castellano y catalán: nativo. Inglés: B2, en proceso de certificación.</div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block block-tint" id="experiencia" aria-labelledby="t-exp">
+    <div class="wrap">
+      <h2 id="t-exp">Experiencia</h2>
+      <ul class="rows">
+        <li class="row">
+          <div class="label">Programador Full stack<small>Yasyt Robotics</small></div>
+          <div class="body"><ul>
+            <li>Gestión de inventario.</li>
+            <li>Clean Architecture y Jetpack Compose.</li>
+            <li>Configuraciones de Home Assistant con servicios de Amazon Web Services.</li>
+            <li>Programación de juegos para personas de edad avanzada que estimulan los sentidos y la memoria.</li>
+            <li>Git y GitHub para trabajar en equipo, y pair programming para optimizar el código.</li>
+            <li>Gestión de bases de datos relacionales y no relacionales.</li>
+          </ul></div>
+        </li>
+        <li class="row">
+          <div class="label">Prácticas de Informática<small>SAR Solutions</small></div>
+          <div class="body"><ul>
+            <li>Preparación y reparación de equipos, y gestión de redes.</li>
+            <li>Control y publicación en redes sociales.</li>
+            <li>Servicio a particulares y atención al cliente personalizada.</li>
+            <li>Gestión de inventario.</li>
+          </ul></div>
+        </li>
+      </ul>
+
+      <div class="sub">
+        <h3>Formación y certificaciones</h3>
+        <ul class="rows">
+          <li class="row"><div class="label">Institut Marianao</div><div class="body"><strong>Grado Superior en Desarrollo de Aplicaciones Multiplataforma</strong></div></li>
+          <li class="row"><div class="label">Institut Marianao</div><div class="body"><strong>Grado Medio en Sistemas Microinformáticos y Redes</strong></div></li>
+          <li class="row"><div class="label">Santander Open Academy</div><div class="body"><strong>ChatGPT e IA Generativa para Profesionales</strong></div></li>
+          <li class="row"><div class="label">Santander Open Academy<small>8 horas</small></div><div class="body"><strong>Prompting responsable: maximiza la IA en tu negocio</strong><br>Contenido desarrollado por Microsoft y Founderz. Terminado el 16 de diciembre de 2026.</div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="block contact" id="contacto" aria-labelledby="t-contacto">
+    <div class="wrap">
+      <h2 id="t-contacto">Contacto</h2>
+      <p style="margin-top:18px;max-width:46ch;color:var(--muted)">Estoy abierto a nuevas oportunidades. Escríbeme y te respondo en cuanto pueda.</p>
+      <a class="big" href="mailto:jbeltrandominguez2@gmail.com">jbeltrandominguez2@gmail.com</a>
+      <div class="sub-links">
+        <a href="https://github.com/JavierBeDo" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/javier-beltr%C3%A1n-dom%C3%ADnguez-22a253258/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="Javier-Beltran-CV.pdf">Descargar CV</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">© 2026 Javier Beltrán Domínguez</div>
+</footer>
+</body>
+</html>
