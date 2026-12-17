@@ -9,6 +9,7 @@
 <meta property="og:description" content="Apps Android con Kotlin y Firebase. Proyectos, experiencia y contacto.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_ES">
+<link rel="canonical" href="https://javierbedo.github.io/">
 <meta name="theme-color" content="#f4f7f6" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0b1517" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f766e'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='28' text-anchor='middle' fill='white'%3EJB%3C/text%3E%3C/svg%3E">
@@ -57,8 +58,7 @@
 
   --gutter: 24px;
   --maxw: 1120px;
-  --bar: 64px; /* alto de la barra inferior en móvil */
-}
+  }
 
 @media (prefers-color-scheme: dark) {
   :root {
@@ -155,13 +155,14 @@ html:not(.js) .view + .view { border-top: 1px solid var(--line); }
 
 /* ---------- Inicio ---------- */
 .name {
-  font-size: clamp(3.6rem, 12vw, 8.5rem);
-  font-weight: 800; line-height: 0.9; letter-spacing: -0.04em;
+  font-size: clamp(2.5rem, 7vw, 4.6rem);
+  font-weight: 800; line-height: 1.05; letter-spacing: -0.035em;
   font-stretch: 100%;
 }
-.name span { display: block; }
+.name span { display: inline-block; }
+.home { padding-top: clamp(28px, 8vh, 96px); }
 .home .lead {
-  margin-top: clamp(22px, 3vw, 36px); max-width: 22ch;
+  margin-top: clamp(16px, 2.4vw, 28px); max-width: 24ch;
   font-family: var(--display); font-weight: 600;
   font-size: clamp(1.5rem, 3.2vw, 2.2rem); line-height: 1.12; letter-spacing: -0.015em;
   color: var(--teal);
@@ -174,7 +175,7 @@ html:not(.js) .view + .view { border-top: 1px solid var(--line); }
   .js .name.play { animation: widen 1100ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
   @keyframes widen {
     from { font-stretch: 75%; letter-spacing: 0.01em; }
-    to   { font-stretch: 100%; letter-spacing: -0.04em; }
+    to   { font-stretch: 100%; letter-spacing: -0.035em; }
   }
 }
 
@@ -272,21 +273,25 @@ html:not(.js) .view + .view { border-top: 1px solid var(--line); }
 
 .site-foot { padding-block: 8px 28px; color: var(--muted); font-size: 0.9rem; }
 
-/* ---------- Móvil: barra de navegación abajo ---------- */
+/* ---------- Móvil: la navegación va arriba, bajo la cabecera ---------- */
 @media (max-width: 760px) {
   :root { --gutter: 20px; }
-  body { font-size: 1rem; padding-bottom: calc(var(--bar) + env(safe-area-inset-bottom)); }
-  .site-head { padding-block: 14px; }
-  .site-head .wrap { justify-content: space-between; }
+  body { font-size: 1rem; }
+  .site-head { padding-block: 12px 0; }
+  .site-head .wrap { flex-wrap: wrap; justify-content: space-between; gap: 10px 12px; }
   .nav {
-    position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; margin: 0;
-    display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0;
-    background: var(--paper); border-top: 1px solid var(--line);
-    padding-bottom: env(safe-area-inset-bottom);
-    font-size: 0.8rem;
+    order: 3; flex: 0 0 100%; margin: 0;
+    display: flex; justify-content: space-between; gap: 0 8px;
+    overflow-x: auto; scrollbar-width: none;
+    border-bottom: 1px solid var(--line);
+    font-size: clamp(0.8rem, 3.65vw, 0.95rem);
   }
-  .nav a { text-align: center; padding: 0; height: var(--bar); display: grid; place-items: center; }
-  .nav a[aria-current="page"] { text-decoration: none; box-shadow: inset 0 3px 0 var(--teal); color: var(--teal); }
+  .nav::-webkit-scrollbar { display: none; }
+  .nav a { flex: none; padding: 11px 0 10px; }
+  .nav a[aria-current="page"] {
+    text-decoration: none; color: var(--ink);
+    box-shadow: inset 0 -3px 0 var(--teal);
+  }
 
   .project { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .phones { justify-content: flex-start; gap: 14px; }
@@ -326,9 +331,9 @@ html:not(.js) .view + .view { border-top: 1px solid var(--line); }
   <!-- ===== Inicio ===== -->
   <section class="view home active" id="v-inicio" tabindex="-1" aria-label="Inicio">
     <div class="wrap">
-      <h1 class="name"><span>Javier</span><span>Beltrán</span></h1>
-      <p class="lead">Desarrollo apps Android con Kotlin y Firebase.</p>
-      <p class="intro">Grado Superior en Desarrollo de Aplicaciones Multiplataforma. Sant Boi de Llobregat, Barcelona.</p>
+      <h1 class="name"><span>Javier</span> <span>Beltrán</span></h1>
+      <p class="lead">Desarrollador de apps Android con Kotlin y Firebase.</p>
+      <p class="intro">Técnico Superior en Desarrollo de Aplicaciones Multiplataforma. Sant Boi de Llobregat, Barcelona.</p>
       <div class="actions">
         <a class="btn btn-main" href="#proyectos">Ver proyectos</a>
         <a class="btn btn-line" href="#contacto">Contacto</a>
@@ -349,12 +354,12 @@ html:not(.js) .view + .view { border-top: 1px solid var(--line); }
 
       <article class="project" id="p-friki" role="tabpanel" aria-labelledby="tab-friki">
         <div class="phones" aria-label="Capturas de FrikiDates">
-          <div class="phone"><div class="screen" data-name="FrikiDates"><img src="assets/frikidates-2.jpg" alt="Captura de FrikiDates, pantalla 1" onload="this.parentElement.classList.add('loaded')" onerror="this.parentElement.classList.add('empty');this.remove()"></div></div>
-          <div class="phone"><div class="screen" data-name="FrikiDates"><img src="assets/frikidates-1.jpg" alt="Captura de FrikiDates, pantalla 2" onload="this.parentElement.classList.add('loaded')" onerror="this.parentElement.classList.add('empty');this.remove()"></div></div>
+          <div class="phone"><div class="screen" data-name="FrikiDates"><img src="assets/frikidates-tarjetas.jpg" alt="FrikiDates: tarjeta de perfil con foto a pantalla completa, nombre, edad, distancia y compatibilidad" onload="this.parentElement.classList.add('loaded')" onerror="this.parentElement.classList.add('empty');this.remove()"></div></div>
+          <div class="phone"><div class="screen" data-name="FrikiDates"><img src="assets/frikidates-chat.jpg" alt="FrikiDates: chat entre dos usuarios con mensajes y estado en línea" onload="this.parentElement.classList.add('loaded')" onerror="this.parentElement.classList.add('empty');this.remove()"></div></div>
         </div>
         <div class="info">
           <h3>FrikiDates</h3>
-          <p class="desc">App de citas para frikis. Proyecto de fin de curso.</p>
+          <p class="desc">App de citas para frikis. Proyecto de fin de curso, en equipo.</p>
           <ul>
             <li>Tarjetas deslizables y matches</li>
             <li>Chat con notificaciones push</li>
@@ -476,7 +481,12 @@ html:not(.js) .view + .view { border-top: 1px solid var(--line); }
 
   function show() {
     var id = location.hash.replace('#', '');
-    if (views.indexOf(id) < 0) { if (!first) return; id = 'inicio'; }
+    if (id === '') id = 'inicio';
+    else if (views.indexOf(id) < 0) { if (!first) return; id = 'inicio'; }
+    /* En el inicio la dirección queda limpia: javierbedo.github.io, sin #inicio */
+    if (id === 'inicio' && location.hash) {
+      try { history.replaceState(null, '', location.href.split('#')[0]); } catch (e) { /* vista previa o iframe: se deja la dirección como está */ }
+    }
     views.forEach(function (v) {
       document.getElementById('v-' + v).classList.toggle('active', v === id);
     });
