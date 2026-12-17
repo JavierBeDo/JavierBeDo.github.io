@@ -493,18 +493,13 @@ html:not(.js) .view + .view { border-top: 1px solid var(--line); }
   var root = document.documentElement;
   root.classList.add('js');
 
-  /* Vistas: se elige por la parte # de la dirección, así funcionan los enlaces y el botón Atrás */
+  /* Vistas: se elige por la parte # de la dirección, así funcionan los enlaces compartidos.
+     Al cambiar de vista dentro de la web se reemplaza la dirección en vez de añadir una entrada
+     al historial, así "Atrás" sale de la web y no recorre las vistas ya visitadas. */
   var views = ['inicio', 'proyectos', 'sobre-mi', 'experiencia', 'contacto'];
   var first = true;
 
-  function show() {
-    var id = location.hash.replace('#', '');
-    if (id === '') id = 'inicio';
-    else if (views.indexOf(id) < 0) { if (!first) return; id = 'inicio'; }
-    /* En el inicio la dirección queda limpia: javierbedo.github.io, sin #inicio */
-    if (id === 'inicio' && location.hash) {
-      try { history.replaceState(null, '', location.href.split('#')[0]); } catch (e) { /* vista previa o iframe: se deja la dirección como está */ }
-    }
+  function render(id) {
     views.forEach(function (v) {
       document.getElementById('v-' + v).classList.toggle('active', v === id);
     });
@@ -518,8 +513,36 @@ html:not(.js) .view + .view { border-top: 1px solid var(--line); }
     if (!first) document.getElementById('v-' + id).focus({ preventScroll: true });
     first = false;
   }
+
+  /* Dirección según la vista; en el inicio queda limpia: javierbedo.github.io, sin #inicio */
+  function setUrl(id) {
+    var base = location.href.split('#')[0];
+    try { history.replaceState(null, '', id === 'inicio' ? base : base + '#' + id); }
+    catch (e) { /* vista previa o iframe: se deja la dirección como está */ }
+  }
+
+  /* Al abrir la web o al cambiar la dirección a mano */
+  function show() {
+    var id = location.hash.replace('#', '');
+    if (id === '') id = 'inicio';
+    else if (views.indexOf(id) < 0) { if (!first) return; id = 'inicio'; }
+    if (id === 'inicio' && location.hash) setUrl('inicio');
+    render(id);
+  }
   window.addEventListener('hashchange', show);
   show();
+
+  /* Clic en un enlace interno: cambia de vista sin crear entrada en el historial */
+  document.addEventListener('click', function (e) {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
+    if (!a) return;
+    var id = a.getAttribute('href').slice(1);
+    if (views.indexOf(id) < 0) return;   /* p. ej. "Saltar al contenido" sigue funcionando normal */
+    e.preventDefault();
+    setUrl(id);
+    render(id);
+  });
 
   /* Movimiento único: el nombre se ensancha una sola vez */
   var name = document.querySelector('.name');
