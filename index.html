@@ -160,7 +160,7 @@ html:not(.js) .view + .view { border-top: 1px solid var(--line); }
   font-stretch: 100%;
 }
 .name span { display: inline-block; }
-.home { padding-top: clamp(28px, 8vh, 96px); }
+.hero-text { max-width: 640px; }
 .home .lead {
   margin-top: clamp(16px, 2.4vw, 28px); max-width: 24ch;
   font-family: var(--display); font-weight: 600;
@@ -273,6 +273,14 @@ html:not(.js) .view + .view { border-top: 1px solid var(--line); }
 
 .site-foot { padding-block: 8px 28px; color: var(--muted); font-size: 0.9rem; }
 
+/* Escritorio: la página ocupa la pantalla y el inicio queda centrado en vertical */
+@media (min-width: 761px) {
+  body { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; }
+  main { flex: 1; display: flex; flex-direction: column; }
+  .js .view.home.active { flex: 1; display: flex; align-items: center; padding-block: 0; }
+  .js .view.home.active > .wrap { padding-block: 24px; }
+}
+
 /* ---------- Móvil: la navegación va arriba, bajo la cabecera ---------- */
 @media (max-width: 760px) {
   :root { --gutter: 20px; }
@@ -292,6 +300,8 @@ html:not(.js) .view + .view { border-top: 1px solid var(--line); }
     text-decoration: none; color: var(--ink);
     box-shadow: inset 0 -3px 0 var(--teal);
   }
+
+  .home { padding-top: 28px; }
 
   .project { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .phones { justify-content: flex-start; gap: 14px; }
@@ -330,13 +340,15 @@ html:not(.js) .view + .view { border-top: 1px solid var(--line); }
 
   <!-- ===== Inicio ===== -->
   <section class="view home active" id="v-inicio" tabindex="-1" aria-label="Inicio">
-    <div class="wrap">
-      <h1 class="name"><span>Javier</span> <span>Beltrán</span></h1>
-      <p class="lead">Desarrollador de apps Android con Kotlin y Firebase.</p>
-      <p class="intro">Técnico Superior en Desarrollo de Aplicaciones Multiplataforma. Sant Boi de Llobregat, Barcelona.</p>
-      <div class="actions">
-        <a class="btn btn-main" href="#proyectos">Ver proyectos</a>
-        <a class="btn btn-line" href="#contacto">Contacto</a>
+    <div class="wrap hero">
+      <div class="hero-text">
+        <h1 class="name"><span>Javier</span> <span>Beltrán</span></h1>
+        <p class="lead">Desarrollador de apps Android con Kotlin y Firebase.</p>
+        <p class="intro">Técnico Superior en Desarrollo de Aplicaciones Multiplataforma. Sant Boi de Llobregat, Barcelona.</p>
+        <div class="actions">
+          <a class="btn btn-main" href="#proyectos">Ver proyectos</a>
+          <a class="btn btn-line" href="#contacto">Contacto</a>
+        </div>
       </div>
     </div>
   </section>
