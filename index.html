@@ -232,6 +232,17 @@ html:not(.js) .view + .view { border-top: 1px solid var(--line); }
   font-family: var(--display); font-weight: 700; font-size: 1.05rem; letter-spacing: -0.02em; color: #fff;
 }
 
+
+/* Proyecto de escritorio (Odoo): capturas apaisadas en lugar de móviles */
+.project.wide { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
+.shots { display: grid; gap: 14px; }
+.shot {
+  border-radius: 12px; overflow: hidden; background: var(--bezel);
+  padding: 4px; box-shadow: 0 28px 38px -24px var(--shadow);
+}
+.shot img { display: block; width: 100%; height: auto; border-radius: 9px; }
+.stack + .stack { margin-top: 6px; }
+
 .info .desc { margin-top: 10px; color: var(--muted); }
 .info ul { margin: 16px 0 0; padding-left: 1.2em; }
 .info li { margin-top: 4px; }
@@ -309,7 +320,7 @@ html:not(.js) .view + .view { border-top: 1px solid var(--line); }
 
   .home { padding-top: 28px; }
 
-  .project { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .project, .project.wide { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .phones { justify-content: flex-start; gap: 14px; }
   .phone { width: clamp(96px, 30vw, 128px); border-radius: 22px; padding: 5px; }
   .phone + .phone { margin-top: 24px; }
@@ -318,7 +329,8 @@ html:not(.js) .view + .view { border-top: 1px solid var(--line); }
   .facts { grid-template-columns: minmax(0, 1fr); }
   .facts li { padding-block: 10px; }
   .two { grid-template-columns: minmax(0, 1fr); gap: 32px; }
-  .switch button { padding: 9px 14px; font-size: 0.92rem; }
+  .switch { display: flex; flex-wrap: wrap; justify-content: center; max-width: 100%; border-radius: 24px; }
+  .switch button { flex: 1 1 auto; white-space: nowrap; padding: 9px 12px; font-size: 0.92rem; }
   .only-mobile { display: inline-flex; }
   .two h3 { display: none; }
 }
@@ -367,6 +379,7 @@ html:not(.js) .view + .view { border-top: 1px solid var(--line); }
         <div class="switch" role="tablist" aria-label="Elegir proyecto">
           <button type="button" role="tab" id="tab-friki" aria-controls="p-friki" aria-selected="true">FrikiDates</button>
           <button type="button" role="tab" id="tab-repro" aria-controls="p-repro" aria-selected="false" tabindex="-1">Reproductor de música</button>
+          <button type="button" role="tab" id="tab-odoo" aria-controls="p-odoo" aria-selected="false" tabindex="-1">Equipment Loans</button>
         </div>
       </div>
 
@@ -404,6 +417,25 @@ html:not(.js) .view + .view { border-top: 1px solid var(--line); }
           </ul>
           <p class="stack"><b>Tecnologías</b>Kotlin, Android, MediaStore</p>
           <a class="more" href="https://github.com/JavierBeDo/Reproductor-de-Musica" target="_blank" rel="noopener noreferrer">Ver el código en GitHub</a>
+        </div>
+      </article>
+
+      <article class="project wide" id="p-odoo" role="tabpanel" aria-labelledby="tab-odoo">
+        <div class="shots" aria-label="Capturas del módulo Equipment Loans en Odoo">
+          <div class="shot"><img src="assets/equipment-loans-lista.jpg" width="1280" height="260" alt="Equipment Loans: lista de préstamos con equipo, empleado, fechas, días de retraso y estado" loading="lazy"></div>
+          <div class="shot"><img src="assets/equipment-loans-retraso.jpg" width="1280" height="500" alt="Equipment Loans: ficha de un préstamo con aviso de retraso de 9 días y botón para marcarlo como devuelto" loading="lazy"></div>
+        </div>
+        <div class="info">
+          <h3>Equipment Loans</h3>
+          <p class="desc">Módulo de Odoo 18 para controlar el préstamo de equipos a empleados.</p>
+          <ul>
+            <li>Quién tiene cada equipo y hasta cuándo</li>
+            <li>Aviso de préstamos con retraso y tarea automática al responsable</li>
+            <li>Tests automáticos con GitHub Actions</li>
+          </ul>
+          <p class="stack"><b>Tecnologías</b>Python, Odoo, PostgreSQL, Docker</p>
+          <p class="stack"><b>Estado</b>Pendiente de publicar en Odoo Apps</p>
+          <a class="more" href="https://github.com/JavierBeDo/odoo-equipment-loan" target="_blank" rel="noopener noreferrer">Ver el código en GitHub</a>
         </div>
       </article>
     </div>
