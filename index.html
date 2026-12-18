@@ -547,19 +547,24 @@ html:not(.js) .view + .view { border-top: 1px solid var(--line); }
   }
 
   /* Dirección según la vista; en el inicio queda limpia: javierbedo.github.io, sin #inicio */
+  var project = 'friki';          /* proyecto elegido; queda en la dirección: #proyectos/odoo */
+  var pickProject = null;         /* lo define el selector de proyectos, más abajo */
   function setUrl(id) {
     var base = location.href.split('#')[0];
-    try { history.replaceState(null, '', id === 'inicio' ? base : base + '#' + id); }
+    var hash = id === 'inicio' ? '' : '#' + id + (id === 'proyectos' && project !== 'friki' ? '/' + project : '');
+    try { history.replaceState(null, '', base + hash); }
     catch (e) { /* vista previa o iframe: se deja la dirección como está */ }
   }
 
   /* Al abrir la web o al cambiar la dirección a mano */
   function show() {
-    var id = location.hash.replace('#', '');
+    var parts = location.hash.replace('#', '').split('/');
+    var id = parts[0];
     if (id === '') id = 'inicio';
     else if (views.indexOf(id) < 0) { if (!first) return; id = 'inicio'; }
     if (id === 'inicio' && location.hash) setUrl('inicio');
     render(id);
+    if (id === 'proyectos' && pickProject) pickProject(parts[1] || 'friki');
   }
   window.addEventListener('hashchange', show);
   show();
@@ -584,6 +589,7 @@ html:not(.js) .view + .view { border-top: 1px solid var(--line); }
   /* Selectores de pestañas (proyectos y, en móvil, experiencia/formación) */
   document.querySelectorAll('.switch').forEach(function (sw) {
     var tabs = Array.prototype.slice.call(sw.querySelectorAll('[role="tab"]'));
+    var isProjects = !!sw.closest('#v-proyectos');
     function pick(tab, focus) {
       tabs.forEach(function (t) {
         var on = t === tab;
@@ -594,15 +600,31 @@ html:not(.js) .view + .view { border-top: 1px solid var(--line); }
       if (focus) tab.focus();
     }
     tabs.forEach(function (t, i) {
-      t.addEventListener('click', function () { pick(t, false); });
+      t.addEventListener('click', function () {
+        pick(t, false);
+        if (isProjects) { project = t.id.slice(4); setUrl('proyectos'); }
+      });
       t.addEventListener('keydown', function (e) {
         if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
           e.preventDefault();
-          pick(tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length], true);
+          var next = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+          pick(next, true);
+          if (isProjects) { project = next.id.slice(4); setUrl('proyectos'); }
         }
       });
     });
     pick(tabs[0], false);
+    if (isProjects) {
+      pickProject = function (key) {
+        var tab = document.getElementById('tab-' + key) || tabs[0];
+        project = tab.id.slice(4);
+        pick(tab, false);
+        setUrl('proyectos');
+      };
+      /* Si se abre la web ya en un proyecto (F5 o enlace compartido) */
+      var h0 = location.hash.replace('#', '').split('/');
+      if (h0[0] === 'proyectos' && h0[1]) pickProject(h0[1]);
+    }
   });
 })();
 </script>
